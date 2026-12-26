@@ -5,13 +5,14 @@
 
 template <typename T>
 class SinglyList {
-private:
+public:
     struct Node {
         T data;
         Node* next;
         Node(const T& val, Node* nxt) : data(val), next(nxt) {}
     };
 
+private:
     Node* head;
     size_t sz;
 
@@ -54,7 +55,20 @@ public:
         head = new Node(val, head);
         sz++;
     }
-
+    void PushBack(const T& val) {
+        Node* newNode = new Node(val, nullptr);
+        if (head == nullptr) {
+            head = newNode;
+        }
+        else {
+            Node* cur = head;
+            while (cur->next != nullptr) {
+                cur = cur->next;
+            }
+            cur->next = newNode;
+        }
+        sz++;
+    }
     void PopFront() {
         if (head != nullptr) {
             Node* tmp = head;
@@ -106,5 +120,42 @@ public:
             targetPrev->next = targetPrev->next->next;
         }
         sz--;
+    }
+
+    // вставка элемента после узла prev
+    void InsertAfter(Node* prev, const T& val) {
+        if (prev == nullptr) return;
+        Node* newNode = new Node(val, prev->next);
+        prev->next = newNode;
+        sz++;
+    }
+
+    // удаление узла после prev
+    void EraseAfter(Node* prev) {
+        if (prev == nullptr || prev->next == nullptr) return;
+        Node* tmp = prev->next;
+        prev->next = tmp->next;
+        delete tmp;
+        sz--;
+    }
+
+    // получить узел по индексу
+    Node* GetNode(size_t index) {
+        if (index >= sz) return nullptr;
+        Node* cur = head;
+        for (size_t i = 0; i < index; ++i) {
+            cur = cur->next;
+        }
+        return cur;
+    }
+
+    // константная версия
+    const Node* GetNode(size_t index) const {
+        if (index >= sz) return nullptr;
+        const Node* cur = head;
+        for (size_t i = 0; i < index; ++i) {
+            cur = cur->next;
+        }
+        return cur;
     }
 };
