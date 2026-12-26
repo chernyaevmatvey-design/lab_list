@@ -23,6 +23,8 @@ add_executable(run_tests
     tests/test_stack.cpp
     tests/test_queue.cpp
     tests/test_task2.cpp
+    tests/test_task_stack.cpp
+    task_stack.cpp
 )
 
 target_include_directories(run_tests PRIVATE
@@ -36,7 +38,10 @@ target_link_libraries(run_tests PRIVATE
 include(GoogleTest)
 gtest_discover_tests(run_tests)
 
-add_executable(main_app main.cpp)
+add_executable(main_app 
+    main.cpp 
+    task_stack.cpp
+)
 
 target_include_directories(main_app PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/includes
